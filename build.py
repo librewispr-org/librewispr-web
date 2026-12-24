@@ -100,11 +100,11 @@ def fonts(out: Path) -> str:
 
 
 def main(out: Path) -> None:
-    if out.exists() and not (out / ".sotto-site").exists():
+    if out.exists() and not (out / ".librewispr-site").exists():
         raise SystemExit(f"{out} is there already, and it isn't a website that this made")
     shutil.rmtree(out, ignore_errors=True)
     (out / "docs").mkdir(parents=True)
-    (out / ".sotto-site").touch()
+    (out / ".librewispr-site").touch()
     (out / ".nojekyll").touch()
     css = fonts(out) + (HERE / "style.css").read_text()
     (out / "style.css").write_text(css)
@@ -146,7 +146,7 @@ def check(out: Path) -> list[str]:
             if re.match(r"[a-z]+:", to):
                 continue
             file, _, at = html.unescape(to).partition("#")
-            target = (f.parent / file).resolve() if file else f
+            target = (out / file[1:] if file.startswith("/") else f.parent / file).resolve() if file else f
             target = target / "index.html" if target.is_dir() else target
             if not target.exists() or at and target.suffix == ".html" and at not in ids[target]:
                 bad.append(f"{f.relative_to(out)}: {to}")
