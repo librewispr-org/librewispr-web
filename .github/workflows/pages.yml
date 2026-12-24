@@ -1,0 +1,30 @@
+# Publishes librewispr.org: after a change here, once a day because the guides are kept with the application, and by hand.
+name: Website
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: "17 5 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: "pages-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: librewispr-org/librewispr-app, ref: next, path: app }
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project --with markdown-it-py --with fonttools --with brotli python build.py  # fails when a link or a picture is missing
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: build }
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: "${{ steps.out.outputs.page_url }}" }
+    steps:
+      - id: out
+        uses: actions/deploy-pages@v4
