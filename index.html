@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://librewispr.org/docs/images/social-preview.png"><meta property="og:url" content="https://librewispr.org/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
+<noscript><style>.hold, .stage .small { display: none; }</style></noscript>
 <body class="front">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="bar"><a class="name" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="36" width="12" height="28" rx="6"/><rect x="25" y="21" width="12" height="58" rx="6"/><rect x="46" y="6" width="12" height="88" rx="6"/><rect x="67" y="26" width="12" height="48" rx="6"/><rect x="88" y="39" width="12" height="22" rx="6"/></svg> LibreWispr</a><a href="docs/index.html">Documentation</a><a class="code" href="https://github.com/librewispr-org/librewispr-app">Source code</a><a class="press" href="#download">Download</a></header>
@@ -22,6 +23,7 @@
     <p class="get"><a class="press" id="get" href="#download">Download LibreWispr</a> <a class="code" href="https://github.com/librewispr-org/librewispr-app">Source code</a></p>
   </div>
   <div class="stage">
+    <img class="gnu" src="mascot.webp" width="900" height="801" alt="The mascot of LibreWispr: a gnu in a green robe that levitates and speaks into a microphone.">
     <div class="sheet"><p class="to">To: Dana</p><output id="typed" aria-live="polite">Can you send me the draft by Thursday?</output></div>
     <p class="said" id="said">um can you uh send me the draft by friday no wait thursday</p>
     <div class="pill" id="pill" data-is="listen" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i></div>
@@ -39,23 +41,6 @@
 
 <section class="part first">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp"><img class="shot" src="docs/images/home-light.webp" loading="lazy" alt="The main window of LibreWispr, with a list of today's dictations."></picture>
-</section>
-
-<section class="part" id="free-software">
-  <div class="panel libre">
-    <img class="gnu" src="mascot.webp" width="900" height="801" loading="lazy" alt="The mascot of LibreWispr: a gnu in a green robe that levitates and speaks into a microphone.">
-    <h2>What is free software?</h2>
-    <p class="big">Free software respects the freedom of the people who use it. It is a matter of liberty, not price. As a user of LibreWispr, you have the four essential freedoms, as defined by the <a href="https://www.gnu.org/philosophy/free-sw.html">GNU Project</a>:</p>
-    <dl>
-      <dt>Freedom 0</dt><dd>Run the program as you wish, for any purpose.</dd>
-      <dt>Freedom 1</dt><dd>Study how the program works, and change it to suit your needs.</dd>
-      <dt>Freedom 2</dt><dd>Redistribute copies, so that you can help others.</dd>
-      <dt>Freedom 3</dt><dd>Distribute your modified versions, so that the whole community can benefit.</dd>
-    </dl>
-    <h3>Why it matters for dictation</h3>
-    <p>A dictation program hears what you say. With a proprietary service, you have to trust the company that runs it. With free software, anyone can read the source code and verify what the program does with your voice.</p>
-    <p>LibreWispr is released under the <a href="https://github.com/librewispr-org/librewispr-app/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. Anyone who distributes a modified version must give its users the same freedoms. The speech and language models are separate downloads with licenses of their own.</p>
-  </div>
 </section>
 
 <section class="part">
@@ -154,7 +139,7 @@ uv run librewispr</code></pre>
   </div>
 </section>
 </main>
-<footer><p>LibreWispr is free software, released under the <a href="https://github.com/librewispr-org/librewispr-app/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. This website uses no cookies and no analytics.<br>LibreWispr is an independent project. It is not affiliated with Wispr, the company behind Wispr Flow, or with the GNU Project.<br>The mascot is a modified version of <a href="https://www.gnu.org/graphics/meditate.html">Levitating, Meditating, Flute-playing Gnu</a> by the Nevrax Design Team, © Free Software Foundation, GNU GPL.</p><nav><a href="docs/index.html">Documentation</a><a href="docs/privacy.html">Privacy</a><a href="https://github.com/librewispr-org/librewispr-app">Source code</a><a href="https://github.com/librewispr-org/librewispr-app/issues/new/choose">Report a bug</a></nav></footer>
+<footer><p>LibreWispr is free software, released under the <a href="https://github.com/librewispr-org/librewispr-app/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. This website uses no cookies and no analytics, and all of its <a href="javascript.html" data-jslicense="1" rel="jslicense">JavaScript is free software</a>.<br>LibreWispr is an independent project. It is not affiliated with Wispr, the company behind Wispr Flow, or with the GNU Project.<br>The mascot is a modified version of <a href="https://www.gnu.org/graphics/meditate.html">Levitating, Meditating, Flute-playing Gnu</a> by the Nevrax Design Team, © Free Software Foundation, GNU GPL.</p><nav><a href="docs/index.html">Documentation</a><a href="docs/privacy.html">Privacy</a><a href="https://github.com/librewispr-org/librewispr-app">Source code</a><a href="https://github.com/librewispr-org/librewispr-app/issues/new/choose">Report a bug</a></nav></footer>
 <script src="hold.js" defer></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ kbd { font: 600 .86em/1 var(--sans); background: var(--paper); color: var(--ink)
 
 /* the front page */
 .front section { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: center; padding-top: 34px !important; padding-bottom: 72px !important; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: center; padding-top: 84px !important; padding-bottom: 72px !important; }
 .hero h1 { font-size: clamp(38px, 4.5vw, 61px); line-height: 1.06; letter-spacing: -.02em; }
 h1 em { font-style: italic; font-weight: 400; } h1 em { display: block; }
 .hero .what { font-size: 20px; line-height: 1.5; color: var(--soft); margin: 26px 0 32px; max-width: 30em; }
@@ -42,6 +42,7 @@ h1 em { font-style: italic; font-weight: 400; } h1 em { display: block; }
 .facts { max-width: 1124px; margin: 0 auto; padding: 26px 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; border-block: 1px solid var(--line); color: var(--faint); font-size: 15px; }
 .facts b { display: block; color: var(--ink); font: 500 21px/1.3 var(--serif); }
 .stage { background: var(--stage); border-radius: 30px; padding: 34px 34px 24px; display: flex; flex-direction: column; min-height: 500px; }
+.stage { position: relative; } .gnu { position: absolute; right: -30px; top: -80px; width: 206px; height: auto; z-index: 1; pointer-events: none; }
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; min-height: 178px; }
 .sheet .to { color: var(--faint); font-size: 15px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
 .sheet output { font-size: 19px; line-height: 1.5; }
@@ -74,14 +75,6 @@ h1 em { font-style: italic; font-weight: 400; } h1 em { display: block; }
 .duo p + p { margin-top: 16px; }
 pre { background: var(--code); color: #F4F2E3; border-radius: 16px; padding: 20px 22px; overflow-x: auto; font: 400 15px/1.75 var(--mono); margin: 0; }
 pre code { font: inherit; background: none; padding: 0; color: inherit; } pre .why { color: #9C9A8B; }
-.panel { background: var(--green); color: #FFFEF6; border-radius: 32px; padding: 72px 68px; }
-.panel p { color: #DDE7DF; } .panel a { color: #FFDB80; }
-.panel .note { font-size: 14.5px; color: #A9C2BB; max-width: 46em; }
-.libre { position: relative; } .gnu { position: absolute; right: 34px; top: -74px; width: 316px; } .libre h2, .libre .big { max-width: calc(100% - 300px) !important; }
-.libre .big { font-size: 20px; line-height: 1.55; max-width: 38em; margin-top: 20px; color: #FFFEF6; }
-.libre dl { margin: 40px 0 48px; display: grid; grid-template-columns: 9em minmax(0, 1fr); } .libre :is(dt, dd) { margin: 0; padding: 17px 0; border-top: 1px solid #2F6C62; }
-.libre dt { font: 500 21px/1.5 var(--serif); color: #FFDB80; } .libre dd { font-size: 19px; line-height: 1.55; color: #FFFEF6; }
-.libre h3 { font-size: 27px; margin-bottom: 12px; } .libre h3 ~ p { max-width: 42em; font-size: 17.5px; } .libre h3 ~ p + p { margin-top: 14px; }
 .caption, .fine { color: var(--faint); font-size: 15px; } .caption { margin-top: 14px; } .fine { display: block; margin-top: 8px; }
 .build { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 34px; } .build p { color: var(--soft); font-size: 17px; }
 .versus { width: 100%; border-collapse: collapse; margin-top: 36px; }
@@ -117,16 +110,16 @@ footer { max-width: 1180px; margin: 128px auto 0; padding: 30px 28px 56px; borde
 
 @media (max-width: 1180px) { .guide { grid-template-columns: 220px minmax(0, 1fr); } .parts { display: none; } }
 @media (max-width: 900px) {
-  .hero, .duo { grid-template-columns: 1fr; gap: 40px; } .facts { margin: 0 28px; grid-template-columns: 1fr 1fr; } .panel { padding: 52px 40px; } .hero { padding-bottom: 88px !important; } .part { padding-top: 92px !important; }
-  .gnu { position: static; display: block; width: 250px; margin: -20px auto 22px; } .libre h2, .libre .big { max-width: none !important; }
-  .guide { grid-template-columns: 1fr; gap: 26px; } .menu { position: static; max-height: none; } .menu details:not([open]) > :not(summary) { display: none; }
+  .hero, .duo { grid-template-columns: 1fr; gap: 40px; } .facts { margin: 0 28px; grid-template-columns: 1fr 1fr; } .hero { padding-bottom: 88px !important; } .part { padding-top: 92px !important; }
+   .guide { grid-template-columns: 1fr; gap: 26px; } .menu { position: static; max-height: none; } .menu details:not([open]) > :not(summary) { display: none; }
 }
 @media (min-width: 901px) { .menu summary { display: none; } }
 @media (max-width: 640px) {
   body { font-size: 16px; } .bar { gap: 18px; padding: 18px 20px; } .bar .press, .bar .code { display: none; } .front section, .guide, footer { padding-left: 20px; padding-right: 20px; }
+  .gnu { right: -4px; top: -66px; width: 146px; } .hero { gap: 84px !important; }
   .stage { padding: 20px 16px; border-radius: 24px; margin: 0 -6px; min-height: 440px; } .said { font-size: 22px; }
   .script { grid-template-columns: 1fr; } .script .head { display: none; } .script dd:not(.head) { border: 0; padding-top: 0; } .script dt:not(.head) { padding-bottom: 10px; }
-  .facts { margin: 0 20px; gap: 20px; } .panel { padding: 40px 24px; border-radius: 26px; margin: 0 -8px; } .libre dl { grid-template-columns: 1fr; } .libre dt { padding-bottom: 0; } .libre dd { border: 0; padding-top: 4px; } .build { grid-template-columns: 1fr; gap: 12px; }
+  .facts { margin: 0 20px; gap: 20px; } .build { grid-template-columns: 1fr; gap: 12px; }
   .versus tbody th { width: 30%; } .versus { font-size: 15px; } .versus :is(th, td) { padding-right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

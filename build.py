@@ -20,6 +20,8 @@ SOURCE = "https://github.com/librewispr-org/librewispr-app"
 BRANCH = "next"  # of the application: main, as soon as 0.9 is there. Also in .github/workflows/pages.yml
 # Shown at the top of every page while the website is ahead of the download. Empty it with the release.
 NEWS = f'This website describes version 0.9, which is in preparation. The <a href="{SOURCE}/releases/latest">current release</a> is version 0.6, published under the previous name, Sotto.'
+# GNU LibreJS, a browser add-on, only runs scripts that say like this that they are free.
+LICENSE = "// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0-or-later\n"
 GROUPS = {
     "Start": ["install", "coming-from-wispr-flow", "use-cases"],
     "Dictate": ["models", "learning", "editing"],
@@ -114,6 +116,7 @@ def main(out: Path) -> None:
     shutil.copy(HERE / "icon.svg", out / "icon.svg")
     shutil.copy(HERE / "404.html", out / "404.html")
     shutil.copy(HERE / "mascot.webp", out / "mascot.webp")
+    (out / "javascript.html").write_text((HERE / "javascript.html").read_text())
     (out / "index.html").write_text(with_news((HERE / "index.html").read_text()))
 
     shell, found, titles, pages = (HERE / "guide.html").read_text(), [], {}, {}
@@ -131,11 +134,26 @@ def main(out: Path) -> None:
         for key, value in {"TITLE": html.escape(titles[name]), "MENU": menu, "PAGE": page, "EDIT": edit, "PARTS": f'<nav class="parts" aria-label="On this page"><h2>On this page</h2><ul>{parts}</ul></nav>' if parts.count("<li>") > 2 else ""}.items():
             whole = whole.replace("{{" + key + "}}", value)
         (out / "docs" / ("index.html" if name == "README" else f"{name}.html")).write_text(with_news(whole))
-    (out / "docs/search.js").write_text("sections = " + json.dumps(found, ensure_ascii=False, separators=(",", ":")))  # a script, because pages opened from a disk may not read files
+    (out / "docs/search.js").write_text(f"{LICENSE}/* The text of the documentation, for its search. Copyright (C) 2026 LibreWispr contributors */\nsections = "
+                                      + json.dumps(found, ensure_ascii=False, separators=(",", ":")) + "\n// @license-end\n")  # a script, because pages opened from a disk may not read files
 
-    broken = check(out)
-    print("\n".join(broken) or f"{len(pages) + 1} pages, {sum(f.stat().st_size for f in out.rglob('*') if f.is_file()) / 1e6:.1f} MB, every link leads somewhere")
+    broken = check(out) + unfree(out)
+    print("\n".join(broken) or f"{len(pages) + 1} pages, {sum(f.stat().st_size for f in out.rglob('*') if f.is_file()) / 1e6:.1f} MB, every link leads somewhere, every script is free")
     sys.exit(bool(broken))
+
+
+def unfree(out: Path) -> list[str]:
+    """Scripts that don't say that they are free, that come from another server, or that stand in a page."""
+    bad = [f"{f.relative_to(out)}: no license" for f in out.rglob("*.js") if not f.read_text().startswith(LICENSE) or not f.read_text().endswith("// @license-end\n")]
+    listed = (out / "javascript.html").read_text()
+    bad += [f"{f.relative_to(out)}: not in javascript.html" for f in out.rglob("*.js") if f'href="{f.relative_to(out).as_posix()}"' not in listed]
+    for f in out.rglob("*.html"):
+        for tag, inside in re.findall(r"(<script[^>]*>)(.*?)</script>", f.read_text(), re.S):
+            if inside.strip() or not re.search(r'src="(\.\./)?\w+\.js"', tag):
+                bad.append(f"{f.relative_to(out)}: {tag}")
+        if re.search(r"<[^>]+\son(click|load|error|input|key\w+)=", f.read_text()):
+            bad.append(f"{f.relative_to(out)}: a script in an attribute")
+    return bad
 
 
 def check(out: Path) -> list[str]:

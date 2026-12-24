@@ -1,3 +1,8 @@
+// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0-or-later
+/* The demonstration on the front page of librewispr.org.
+Copyright (C) 2026 LibreWispr contributors
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes without any warranty. */
 // The front page does what the app does: hold the key, and let go. It plays back dictations; it never asks for a microphone.
 (() => {
   const mac = /Mac|iPhone|iPad/.test(navigator.platform), touch = matchMedia("(hover: none)").matches, still = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -45,3 +50,4 @@
   const system = /Win/.test(navigator.platform) ? "Windows" : /iPhone|iPad|Android/.test(navigator.userAgent) ? "" : mac ? "Mac" : /Linux/.test(navigator.platform) ? "GNU/Linux" : ""
   if (system) get("get").textContent = `Download for ${system}`
 })()
+// @license-end

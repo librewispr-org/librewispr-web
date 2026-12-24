@@ -1,3 +1,8 @@
+// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0-or-later
+/* The search and the copy buttons in the documentation of LibreWispr.
+Copyright (C) 2026 LibreWispr contributors
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes without any warranty. */
 // Copy buttons, and a search that happens on this page alone.
 (() => {
   for (const pre of document.querySelectorAll(".text pre")) {
@@ -32,3 +37,4 @@
   box.addEventListener("input", look)
   addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); box.focus() } if (e.key === "Escape" && document.activeElement === box) { box.value = ""; look() } })
 })()
+// @license-end

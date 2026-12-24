@@ -16,6 +16,10 @@ Then open `build/index.html`. The build fails if a link or a picture is missing.
 
 A change on `main` is published automatically. Changes in the documentation appear within a day.
 
+## JavaScript
+
+All scripts are free software, are not minified, and carry the license markers that [GNU LibreJS](https://www.gnu.org/software/librejs/) looks for. They are listed on [librewispr.org/javascript.html](https://librewispr.org/javascript.html). The build fails if a script has no license marker, is missing from that list, comes from another server, or stands inside a page.
+
 ## License
 
 LibreWispr is free software, released under the [GNU General Public License](LICENSE), version 3 or later.
