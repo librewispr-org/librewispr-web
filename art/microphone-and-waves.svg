@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1112"><defs>
 <clipPath id="grip"><path clip-rule="evenodd" d="M0 0 H1280 V1112 H0 Z M684.5 504.6 L712 494 L736 485 L764 478 L764 566 L745 556 L722 539 L700 520 Z"/></clipPath><clipPath id="ball"><circle r="28"/></clipPath></defs>
-<g fill="#D9B8F7" stroke="#0b0708" stroke-width="3"><rect x="610" y="339.0" width="24" height="58" rx="12"/><rect x="572" y="307.0" width="24" height="122" rx="12"/><rect x="534" y="274.0" width="24" height="188" rx="12"/><rect x="496" y="309.0" width="24" height="118" rx="12"/><rect x="458" y="291.0" width="24" height="154" rx="12"/><rect x="420" y="328.0" width="24" height="80" rx="12"/><rect x="382" y="350.0" width="24" height="36" rx="12"/></g>
+<g fill="#F2B93B" stroke="#0b0708" stroke-width="3"><rect x="610" y="339.0" width="24" height="58" rx="12"/><rect x="572" y="307.0" width="24" height="122" rx="12"/><rect x="534" y="274.0" width="24" height="188" rx="12"/><rect x="496" y="309.0" width="24" height="118" rx="12"/><rect x="458" y="291.0" width="24" height="154" rx="12"/><rect x="420" y="328.0" width="24" height="80" rx="12"/><rect x="382" y="350.0" width="24" height="36" rx="12"/></g>
 <g clip-path="url(#grip)" stroke-linejoin="round" stroke-linecap="round">
 <path d="M636.6 633.2 C638.0 642.6 650.9 648.0 658.7 642.6 L739.7 472.9 L702.0 456.9 Z" fill="#26242b" stroke="#0b0708" stroke-width="3.6"/>
 <path d="M645.1 627.1 L706.7 467.6" stroke="#6d6a78" stroke-width="5" fill="none"/>

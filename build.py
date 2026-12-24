@@ -113,6 +113,7 @@ def main(out: Path) -> None:
     shutil.copytree(DOCS / "images", out / "docs/images")
     shutil.copy(HERE / "icon.svg", out / "icon.svg")
     shutil.copy(HERE / "404.html", out / "404.html")
+    shutil.copy(HERE / "mascot.webp", out / "mascot.webp")
     (out / "index.html").write_text(with_news((HERE / "index.html").read_text()))
 
     shell, found, titles, pages = (HERE / "guide.html").read_text(), [], {}, {}
