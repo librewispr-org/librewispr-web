@@ -1,5 +1,20 @@
 # Pictures
 
-The mascot of LibreWispr: a gnu that meditates and speaks. It was drawn for LibreWispr and is a tribute to the GNU Project. It is not a logo of the GNU Project, and LibreWispr is not affiliated with it.
+The mascot of LibreWispr: a gnu that levitates, meditates and speaks.
 
-`avatar` is for profile pictures, `mascot` has no background. License: GNU GPL, version 3 or later.
+| File | |
+| --- | --- |
+| `avatar.png` | For profile pictures |
+| `mascot.png` | Without a background |
+| `poster.png` | With the name behind it |
+| `microphone-and-waves.svg` | What was added to the original, as a drawing |
+
+## Origin and license
+
+This is a modified version of [Levitating, Meditating, Flute-playing Gnu](https://www.gnu.org/graphics/meditate.html), drawn by the Nevrax Design Team for the GNU Project. Copyright © 2001, 2004 Free Software Foundation, Inc.
+
+Changes made for LibreWispr in December 2026: the flute was replaced by a microphone, the computer was removed, sound waves were added, and the robe is green.
+
+The original is available under the GNU General Public License and the GNU Free Documentation License. The modified version is free: you can redistribute it and/or modify it under the terms of the [GNU General Public License](../LICENSE), version 3 or later.
+
+LibreWispr is an independent project. It is not part of the GNU Project and is not endorsed by it.
