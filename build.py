@@ -110,12 +110,16 @@ def main(out: Path) -> None:
     (out / ".nojekyll").touch()
     css = fonts(out) + (HERE / "style.css").read_text()
     (out / "style.css").write_text(css)
-    for f in ("hold.js", "docs.js"):
+    for f in ("hold.js", "film.js", "docs.js"):
         shutil.copy(HERE / f, out / f)
     shutil.copytree(DOCS / "images", out / "docs/images")
     shutil.copy(HERE / "icon.svg", out / "icon.svg")
     shutil.copy(HERE / "404.html", out / "404.html")
     shutil.copy(HERE / "mascot.webp", out / "mascot.webp")
+    shutil.copy(HERE / "credits.html", out / "credits.html")
+    (out / "demo").mkdir()
+    for f in (HERE / "demo").glob("call-*.web?"):
+        shutil.copy(f, out / "demo" / f.name)
     (out / "javascript.html").write_text((HERE / "javascript.html").read_text())
     (out / "index.html").write_text(with_news((HERE / "index.html").read_text()))
 
@@ -161,7 +165,7 @@ def check(out: Path) -> list[str]:
     bad = []
     ids = {f: set(re.findall(r'\bid="([^"]+)"', f.read_text())) for f in out.rglob("*.html")}
     for f in ids:
-        for to in re.findall(r'\b(?:href|src|srcset)="([^"]+)"', f.read_text()):
+        for to in re.findall(r'\b(?:href|src|srcset|poster)="([^"]+)"', f.read_text()):
             if re.match(r"[a-z]+:", to):
                 continue
             file, _, at = html.unescape(to).partition("#")

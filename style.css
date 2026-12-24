@@ -69,7 +69,7 @@ h1 em { font-style: italic; font-weight: 400; } h1 em { display: block; }
 .script dt:not(.head) { font: italic 400 23px/1.4 var(--serif); color: var(--soft); }
 .script dd:not(.head) { font-size: 19px; line-height: 1.5; }
 .part { padding-top: 132px !important; } .first { padding-top: 64px !important; } .first .shot { margin-top: 0; }
-.shot { margin-top: 40px; border-radius: 22px; overflow: hidden; }
+.shot { margin-top: 40px; border-radius: 22px; overflow: hidden; } video.shot { display: block; width: 100%; height: auto; }
 .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
 .duo .shot { margin-top: 0; }
 .duo p + p { margin-top: 16px; }
@@ -85,6 +85,8 @@ pre code { font: inherit; background: none; padding: 0; color: inherit; } pre .w
 .files a { display: block; height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; color: var(--ink); text-decoration: none; }
 .files a:hover { border-color: var(--ink); } .files b { display: block; font: 500 26px/1.2 var(--serif); } .files span { color: var(--faint); font-size: 15px; }
 footer { max-width: 1180px; margin: 128px auto 0; padding: 30px 28px 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--faint); font-size: 15px; } footer p { max-width: 44em; margin-right: auto; } footer nav { display: flex; flex-wrap: wrap; gap: 6px 24px; align-content: start; } footer a { color: inherit; }
+
+.plain main { padding-top: 40px; } .plain h1 { font-size: clamp(38px, 5vw, 54px); } .plain h2 { font-size: 32px; margin-top: 64px; }
 
 /* the guides */
 .bar.broad { max-width: 1320px; }

@@ -1,0 +1,8 @@
+[org/gnome/desktop/wm/preferences]
+button-layout=':minimize,maximize,close'
+titlebar-font='Noto Sans Medium 10'
+titlebar-uses-system-font=false
+
+[org/gnome/desktop/interface]
+gtk-theme='Adwaita'
+scaling-factor=uint32 2
