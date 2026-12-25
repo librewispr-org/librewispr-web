@@ -17,9 +17,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("APP", HERE / "app")).resolve()  # the application's source: the guides, their pictures and the fonts are kept there
 DOCS = ROOT / "docs"
 SOURCE = "https://github.com/librewispr-org/librewispr-app"
-BRANCH = "next"  # of the application: main, as soon as 0.9 is there. Also in .github/workflows/pages.yml
+BRANCH = "main"  # of the application. Also in .github/workflows/pages.yml
 # Shown at the top of every page while the website is ahead of the download. Empty it with the release.
-NEWS = f'This website describes version 0.9, which is in preparation. The <a href="{SOURCE}/releases/latest">current release</a> is version 0.6, published under the previous name, Sotto.'
+NEWS = ""  # one line above every page, when there is something that readers have to know
 # GNU LibreJS, a browser add-on, only runs scripts that say like this that they are free.
 LICENSE = "// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0-or-later\n"
 GROUPS = {
