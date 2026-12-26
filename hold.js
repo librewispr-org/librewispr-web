@@ -43,8 +43,9 @@ Free Software Foundation, either version 3 of the License, or (at your option) a
     timer = setTimeout(() => { typed.textContent = out; pill.dataset.is = "rest"; turn = (turn + 1) % talks.length; if (alone) again() }, 500)  // about as long as it takes
   }
   const again = () => { clearTimeout(show); show = setTimeout(() => { if (alone && near && !document.hidden) down("alone"); else if (alone) again() }, 3200) }
-  let near = false
-  if (!still) { new IntersectionObserver(([it]) => near = it.isIntersecting, { threshold: 0.35 }).observe(get("typed").closest(".sheet")); again() }
+  let near = false  // the gnu or the letter is on the screen
+  if (!still) { const seen = new Set(), eye = new IntersectionObserver(all => { for (const it of all) seen[it.isIntersecting ? "add" : "delete"](it.target); near = seen.size > 0 }, { threshold: 0.35 })
+    eye.observe(document.querySelector(".speaker")); eye.observe(document.querySelector(".sheet")); again() }
 
   hold.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); hold.focus({ preventScroll: true }); hold.setPointerCapture(e.pointerId); down() })
   let pressed = false  // a key that is held repeats itself

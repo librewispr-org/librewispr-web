@@ -20,10 +20,20 @@
 <section class="night">
   <div class="stars" aria-hidden="true"></div>
   <div class="opening">
+    <div class="words">
     <h1>Clear transcription at the press of a key.</h1>
     <p class="what">LibreWispr is free software for dictation. Hold a key and speak, and your words are typed into the application you are using. Speech is recognized on your own computer.</p>
     <p class="get"><a class="solid" href="#download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 20h14"/></svg><span id="get">Download LibreWispr</span></a><a class="ghost" href="https://github.com/librewispr-org/librewispr-app"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg>Source code</a></p>
     <p class="terms">For GNU/Linux, macOS and Windows. Released under the GNU GPL, version 3 or later.</p>
+    </div>
+    <div class="speaker">
+      <svg class="moon" viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="250" fill="#F1D391"/><g fill="#E6C47C"><circle cx="118" cy="150" r="34"/><circle cx="80" cy="262" r="17"/><circle cx="392" cy="126" r="22"/><circle cx="430" cy="300" r="42"/><circle cx="352" cy="424" r="26"/><circle cx="150" cy="392" r="48"/><circle cx="250" cy="52" r="15"/><circle cx="206" cy="466" r="12"/><circle cx="440" cy="212" r="10"/><circle cx="176" cy="96" r="9"/></g></svg>
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="floats">
+        <img src="gnu.webp" width="1000" height="1428" alt="The mascot of LibreWispr: a gnu in a green robe that levitates in front of the moon and speaks into a microphone.">
+        <div class="voice" id="voice" aria-hidden="true"><i style="--h:0.2"></i><i style="--h:0.44"></i><i style="--h:0.86"></i><i style="--h:0.64"></i><i style="--h:1"></i><i style="--h:0.66"></i><i style="--h:0.32"></i></div>
+      </div>
+    </div>
   </div>
   <div class="scene">
     <svg class="land" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -36,22 +46,14 @@
       <use class="mid" href="#acacia" transform="translate(96 284) scale(1.15)"/><use class="mid" href="#acacia" transform="translate(1530 272) scale(.74) scale(-1 1)"/>
       <path class="near" d="M0 372C260 318 560 352 820 338C1080 324 1340 318 1600 350V420H0Z"/>
     </svg>
-    <div class="stand">
-      <div class="desk">
+    <div class="desk">
+      <div>
         <p class="said" id="said">um can you uh send me the draft by friday no wait thursday</p>
-        <div class="sheet"><p class="to">To: Dana</p><output id="typed" aria-live="polite">Can you send me the draft by Thursday?</output></div>
         <div class="row"><button class="hold" id="hold" type="button" aria-pressed="false">Hold a key, talk, let go</button>
         <div class="pill" id="pill" data-is="listen" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i></div></div>
         <p class="small">A demonstration. This page does not use your microphone.</p>
       </div>
-      <div class="speaker">
-        <svg class="moon" viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="250" fill="#F1D391"/><g fill="#E6C47C"><circle cx="118" cy="150" r="34"/><circle cx="80" cy="262" r="17"/><circle cx="392" cy="126" r="22"/><circle cx="430" cy="300" r="42"/><circle cx="352" cy="424" r="26"/><circle cx="150" cy="392" r="48"/><circle cx="250" cy="52" r="15"/><circle cx="206" cy="466" r="12"/><circle cx="440" cy="212" r="10"/><circle cx="176" cy="96" r="9"/></g></svg>
-        <div class="shadow" aria-hidden="true"></div>
-        <div class="floats">
-          <img src="gnu.webp" width="1000" height="1428" alt="The mascot of LibreWispr: a gnu in a green robe that levitates in front of the moon and speaks into a microphone.">
-          <div class="voice" id="voice" aria-hidden="true"><i style="--h:0.2"></i><i style="--h:0.44"></i><i style="--h:0.86"></i><i style="--h:0.64"></i><i style="--h:1"></i><i style="--h:0.66"></i><i style="--h:0.32"></i></div>
-        </div>
-      </div>
+      <div class="sheet"><p class="to">To: Dana</p><output id="typed" aria-live="polite">Can you send me the draft by Thursday?</output></div>
     </div>
   </div>
 </section>
