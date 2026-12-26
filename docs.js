@@ -3,15 +3,22 @@
 Copyright (C) 2026 LibreWispr contributors
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes without any warranty. */
-// Copy buttons, and a search that happens on this page alone.
+// Copy buttons, a mark for the part that is being read, and a search that happens on this page alone.
 (() => {
-  for (const pre of document.querySelectorAll(".text pre")) {
-    const b = Object.assign(document.createElement("button"), { className: "copy", type: "button", textContent: "Copy" })
-    b.onclick = async () => { await navigator.clipboard.writeText(pre.querySelector("code").textContent.trim()); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500) }
-    pre.append(b)
+  const draw = d => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "icon"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); const p = document.createElementNS(s.namespaceURI, "path"); p.setAttribute("d", d); s.append(p); return s }
+  const sheets = "M9 9h11v11H9zM5 15H4V4h11v1", tick = "m5 12.5 4.5 4.5L19 7.5"
+  if (navigator.clipboard) for (const pre of document.querySelectorAll(".text pre")) {
+    const b = Object.assign(document.createElement("button"), { className: "copy", type: "button", title: "Copy" }), block = Object.assign(document.createElement("div"), { className: "block" })
+    const show = done => { b.replaceChildren(draw(done ? tick : sheets)); b.classList.toggle("done", done); b.setAttribute("aria-label", done ? "Copied" : "Copy these lines") }
+    b.onclick = async () => { await navigator.clipboard.writeText(pre.querySelector("code").textContent.trim()); show(true); setTimeout(show, 1500, false) }
+    show(false); pre.replaceWith(block); block.append(pre, b)  // outside of what can be scrolled, so that it stays in its corner
   }
-  const box = document.querySelector(".search input"), list = document.querySelector(".search ol"), menu = document.querySelector(".menu details")
-  if (matchMedia("(min-width: 901px)").matches) menu.open = true
+  // The part that is being read is marked in "On this page".
+  const parts = [...document.querySelectorAll(".parts a")].map(a => [a, document.getElementById(decodeURIComponent(a.hash.slice(1)))])
+  const mark = () => { const at = parts.findLast(([, h]) => h.getBoundingClientRect().top < 140) || parts[0]; for (const [a] of parts) a.classList.toggle("now", a === at[0]) }
+  if (parts.length) { mark(); addEventListener("scroll", mark, { passive: true }) }
+
+  const box = document.querySelector(".search input"), list = document.querySelector(".search ol")
   const all = () => window.sections || new Promise(done => document.head.append(Object.assign(document.createElement("script"), { src: "search.js", onload: () => done(window.sections) })))
   const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   function snippet(text, words) {

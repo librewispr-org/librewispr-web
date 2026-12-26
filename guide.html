@@ -5,13 +5,20 @@
 <title>{{TITLE}} · LibreWispr</title>
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../style.css">
+<body class="docs">
 <a class="skip" href="#text">Skip to the text</a>
-<header class="bar broad"><a class="name" href="../index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="36" width="12" height="28" rx="6"/><rect x="25" y="21" width="12" height="58" rx="6"/><rect x="46" y="6" width="12" height="88" rx="6"/><rect x="67" y="26" width="12" height="48" rx="6"/><rect x="88" y="39" width="12" height="22" rx="6"/></svg> LibreWispr</a><a href="index.html">Guides</a><a class="code" href="https://github.com/librewispr-org/librewispr-app">Source code</a><a class="press" href="https://github.com/librewispr-org/librewispr-app/releases/latest">Download</a></header>
+{{HEADER}}
 <div class="guide">
-<nav class="menu" aria-label="Guides"><div class="search"><input type="search" placeholder="Search the guides" aria-label="Search the guides"><ol></ol></div><details><summary>All guides</summary>{{MENU}}</details></nav>
-<main class="text" id="text">{{PAGE}}<p class="more">Something missing or wrong? See its <a href="{{EDIT}}">source</a> or <a href="https://github.com/librewispr-org/librewispr-app/issues/new/choose">open an issue</a>. <a href="../javascript.html" data-jslicense="1" rel="jslicense">JavaScript licenses</a></p></main>
+<div class="side">
+<div class="search"><input type="search" placeholder="Search the docs" aria-label="Search the documentation"><ol></ol></div>
+<nav class="menu" aria-label="Documentation">{{MENU}}</nav>
+<details class="menu"><summary>All pages</summary><nav aria-label="Documentation">{{MENU}}</nav></details>
+</div>
+<main class="text" id="text">{{CRUMBS}}{{PAGE}}{{TURN}}<p class="more">Something missing or wrong? See the <a href="{{EDIT}}">source of this page</a> or <a href="https://github.com/librewispr-org/librewispr-app/issues/new/choose">open an issue</a>.</p></main>
 {{PARTS}}
 </div>
-<footer><p>LibreWispr is free software under the GPL.</p><a href="../index.html">Front page</a><a href="privacy.html">Privacy</a><a href="https://github.com/librewispr-org/librewispr-app">Source code</a></footer>
+<footer><p>LibreWispr is free software, released under the GNU GPL, version 3 or later.</p><nav><a href="../index.html">Front page</a><a href="privacy.html">Privacy</a><a href="https://github.com/librewispr-org/librewispr-app">Source code</a><a href="../javascript.html" data-jslicense="1" rel="jslicense">JavaScript licenses</a></nav></footer>
 <script src="../docs.js" defer></script>
+<script src="../menu.js" defer></script>
+</body>
 </html>

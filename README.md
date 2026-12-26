@@ -16,6 +16,16 @@ Then open `build/index.html`. The build fails if a link or a picture is missing.
 
 A change on `main` is published automatically. Changes in the documentation appear within a day.
 
+## Guides
+
+`build.py` turns each file in `docs` into a page. Three things look different on the website than on GitHub:
+
+- The first sentence below the title is shown in grey, as an introduction.
+- A list in which every point begins with a bold link, such as `- **[Docker](docker.md)** One command`, becomes a row of cards.
+- `> [!NOTE]` and `> [!WARNING]` become a box.
+
+The order of the menu is in `GROUPS`. A guide that the application does not have is left out. Two pages, `start.html` and `self-host.html`, belong to the website.
+
 ## JavaScript
 
 All scripts are free software, are not minified, and carry the license markers that [GNU LibreJS](https://www.gnu.org/software/librejs/) looks for. They are listed on [librewispr.org/javascript.html](https://librewispr.org/javascript.html). The build fails if a script has no license marker, is missing from that list, comes from another server, or stands inside a page.
