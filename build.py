@@ -110,7 +110,7 @@ def main(out: Path) -> None:
     (out / ".nojekyll").touch()
     css = fonts(out) + (HERE / "style.css").read_text()
     (out / "style.css").write_text(css)
-    for f in ("hold.js", "film.js", "docs.js"):
+    for f in ("hold.js", "home.js", "film.js", "docs.js", "home.css", "gnu.webp"):
         shutil.copy(HERE / f, out / f)
     shutil.copytree(DOCS / "images", out / "docs/images")
     shutil.copy(HERE / "icon.svg", out / "icon.svg")

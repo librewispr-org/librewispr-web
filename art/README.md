@@ -7,6 +7,7 @@ The mascot of LibreWispr: a gnu that levitates, meditates and speaks.
 | `avatar.png` | For profile pictures |
 | `mascot.png` | Without a background |
 | `poster.png` | With the name behind it |
+| `cut.py` | Makes `gnu.webp` for the front page: `mascot.png` without the shadow and the sound waves, which move by themselves there |
 | `microphone-and-waves.svg` | What was added to the original, as a drawing |
 
 ## Origin and license
