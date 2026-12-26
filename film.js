@@ -5,11 +5,8 @@ This program is free software: you can redistribute it and/or modify it under th
 Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes without any warranty. */
 // Plays while it is on the screen, unless the reader has asked their system for less movement or has paused it. Without this script, its own buttons do the same.
 (() => {
-  const film = document.getElementById("film"), dark = matchMedia("(prefers-color-scheme: dark)"), still = matchMedia("(prefers-reduced-motion: reduce)")
+  const film = document.getElementById("film"), still = matchMedia("(prefers-reduced-motion: reduce)")
   let paused = false, ours = false
-  const poster = () => film.poster = `demo/call-${dark.matches ? "dark" : "light"}.webp`
-  poster()
-  dark.addEventListener("change", () => { poster(); film.load() })
   film.addEventListener("pause", () => { if (!ours) paused = true; ours = false })
   film.addEventListener("play", () => paused = false)
   new IntersectionObserver(([it]) => {

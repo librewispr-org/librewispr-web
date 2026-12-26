@@ -30,8 +30,9 @@ GROUPS = {
     "Your devices": ["sync", "self-hosting", "serve"],
     "Good to know": ["privacy", "comparison", "release-notes", "sync-protocol"],
 }
-FONTS = {"EBGaramond-Regular": ("Garamond", 400, "normal"), "EBGaramond-Italic": ("Garamond", 400, "italic"), "EBGaramond-Medium": ("Garamond", 500, "normal"),
-         "Figtree-Regular": ("Figtree", 400, "normal"), "Figtree-Medium": ("Figtree", 500, "normal"), "Figtree-SemiBold": ("Figtree", 600, "normal")}
+APP_FONTS = ROOT / "sotto/ui/fonts"  # Garamond is the application's: for its name, and for what is spoken
+FONTS = {"InstrumentSans": (HERE / "fonts", "Instrument Sans", "400 700", "normal"), "JetBrainsMono": (HERE / "fonts", "JetBrains Mono", "400 700", "normal"),
+         "EBGaramond-Italic": (APP_FONTS, "Garamond", "400", "italic"), "EBGaramond-Medium": (APP_FONTS, "Garamond", "500", "normal")}
 
 
 def slug(text: str) -> str:
@@ -90,9 +91,9 @@ def render(text: str) -> tuple[str, str, list[dict]]:
 def fonts(out: Path) -> str:
     """Only the letters that are needed, which makes them a tenth of the size."""
     css = ""
-    for name, (family, weight, style) in FONTS.items():
+    for name, (folder, family, weight, style) in FONTS.items():
         options = subset.Options(flavor="woff2", layout_features=["*"])
-        font = subset.load_font(str(ROOT / f"sotto/ui/fonts/{name}.ttf"), options)
+        font = subset.load_font(str(folder / f"{name}.ttf"), options)
         s = subset.Subsetter(options)
         s.populate(unicodes=[*range(0x20, 0x7F), *range(0xA0, 0x180), *range(0x2010, 0x2027), 0x20AC, 0x2190, 0x2192, 0x2318, 0x2325])
         s.subset(font)
